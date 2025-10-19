@@ -32,6 +32,7 @@ public class Main extends ApplicationAdapter {
         String mapFilePath = "map/testTileMap.tmx";
         map = new TmxMapLoader().load(mapFilePath);
         mapRenderer = new OrthogonalTiledMapRenderer(map, 1 / 16f);
+        objects = map.getLayers().get("Collision").getObjects();
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 16, 9);
@@ -48,10 +49,6 @@ public class Main extends ApplicationAdapter {
         player.backSprite.setPosition(player.x, player.y);
         player.rightSprite.setPosition(player.x, player.y);
         player.leftSprite.setPosition(player.x, player.y);
-
-        player.activeSprite = player.frontSprite;
-
-        objects = map.getLayers().get("Collision").getObjects();
     }
 
     @Override
