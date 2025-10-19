@@ -19,7 +19,6 @@ public class Player {
     Sprite rightSprite;
 
     Sprite activeSprite;
-    Sprite collisionSprite;
 
     float x;
     float y;
@@ -52,7 +51,6 @@ public class Player {
 
     public void moveRight(float delta, MapObjects objects) {
         activeSprite = rightSprite;
-        collisionSprite = activeSprite;
         float deltaX = speed * delta;
         if (!checkCollision(deltaX, 0, objects)) {
             activeSprite.translateX(deltaX);
@@ -61,7 +59,6 @@ public class Player {
 
     public void moveLeft(float delta, MapObjects objects) {
         activeSprite = leftSprite;
-        collisionSprite = activeSprite;
         float deltaX = -speed * delta;
         if (!checkCollision(deltaX, 0, objects)) {
             activeSprite.translateX(deltaX);
@@ -70,7 +67,6 @@ public class Player {
 
     public void moveUp(float delta, MapObjects objects) {
         activeSprite = backSprite;
-        collisionSprite = activeSprite;
         float deltaY = speed * delta;
         if (!checkCollision(0, deltaY, objects)) {
             activeSprite.translateY(deltaY);
@@ -79,7 +75,6 @@ public class Player {
 
     public void moveDown(float delta, MapObjects objects) {
         activeSprite = frontSprite;
-        collisionSprite = activeSprite;
         float deltaY = -speed * delta;
         if (!checkCollision(0, deltaY, objects)) {
             activeSprite.translateY(deltaY);
