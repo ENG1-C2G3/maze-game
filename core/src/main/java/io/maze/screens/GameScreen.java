@@ -1,7 +1,7 @@
-package io.github.screens;
+package io.maze.screens;
 
-import io.github.eng1team3.CollisionChecker;
-import io.github.entities.Player;
+import io.maze.core.CollisionChecker;
+import io.maze.entities.Player;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
@@ -13,7 +13,7 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import io.github.eng1team3.Main;
+import io.maze.core.Main;
 
 public class GameScreen implements Screen {
     final Main game;

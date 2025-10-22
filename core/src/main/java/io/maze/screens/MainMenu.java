@@ -1,4 +1,4 @@
-package io.github.screens;
+package io.maze.screens;
 
 import com.badlogic.gdx.Screen;
 

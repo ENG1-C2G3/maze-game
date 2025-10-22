@@ -1,4 +1,4 @@
-package io.github.entities;
+package io.maze.entities;
 
 public class Player extends Entity{
 

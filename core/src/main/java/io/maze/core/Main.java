@@ -1,8 +1,8 @@
-package io.github.eng1team3;
+package io.maze.core;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import io.github.screens.GameScreen;
+import io.maze.screens.GameScreen;
 
 public class Main extends Game {
 

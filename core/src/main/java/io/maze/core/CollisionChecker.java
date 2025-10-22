@@ -1,6 +1,6 @@
-package io.github.eng1team3;
+package io.maze.core;
 
-import io.github.entities.Entity;
+import io.maze.entities.Entity;
 import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.math.Intersector;
