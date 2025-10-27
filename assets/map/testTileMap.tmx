@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="19">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="20">
  <tileset firstgid="1" source="ground.tsx"/>
  <imagelayer id="3" name="Image Layer 1">
   <image source="tmp_bg_small.png" width="640" height="480"/>
@@ -46,5 +46,8 @@
   <object id="16" x="388.866" y="236.049" height="0.682221"/>
   <object id="17" x="236.244" y="370.878" width="28.4509" height="65.5388"/>
   <object id="18" x="65.0307" y="369.862" width="33.5315" height="60.9663"/>
+ </objectgroup>
+ <objectgroup id="5" name="Objects">
+  <object id="19" name="test1" type="test" x="152.651" y="424.327"/>
  </objectgroup>
 </map>

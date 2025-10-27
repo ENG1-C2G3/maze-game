@@ -1,5 +1,6 @@
 package io.maze.screens;
 
+import com.badlogic.gdx.maps.MapObjects;
 import io.maze.core.CollisionChecker;
 import io.maze.entities.EvilNPC;
 import io.maze.entities.Player;
@@ -8,13 +9,13 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.maze.core.Main;
+import io.maze.objects.Exam;
 
 public class GameScreen implements Screen {
     final Main game;
@@ -26,8 +27,10 @@ public class GameScreen implements Screen {
     private final OrthographicCamera camera;
 
     private final Player player;
+    private final Exam exam;
 
-    private final MapObjects mapObjects;
+    private final MapObjects collisionObjects;
+    private final MapObjects objectObjects;
 
     private final EvilNPC evilnpc;
 
@@ -39,7 +42,8 @@ public class GameScreen implements Screen {
         String mapFilePath = "map/testTileMap.tmx";
         this.map = new TmxMapLoader().load(mapFilePath);
         this.mapRenderer = new OrthogonalTiledMapRenderer(map, 1 / 16f);
-        this.mapObjects = map.getLayers().get("Collision").getObjects();
+        this.collisionObjects = map.getLayers().get("Collision").getObjects();
+        this.objectObjects = map.getLayers().get("Objects").getObjects();
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 16, 9);
@@ -47,6 +51,8 @@ public class GameScreen implements Screen {
         viewport = new FitViewport(16,9,camera);
 
         player = new Player();
+        exam = new Exam("test1", "objects/exam.png");
+        exam.setPosition(objectObjects);
 
         player.setX(viewport.getWorldWidth() / 2f - 1 / 2f);
         player.setY(viewport.getWorldHeight() / 2f - 1 / 2f);
@@ -109,7 +115,7 @@ public class GameScreen implements Screen {
             player.setDeltaY(player.getSpeed() * delta);
             player.setDeltaX(0);
 
-            if (!CollisionChecker.isColliding(player, mapObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects)) {
                 player.getActiveSprite().translateY(player.getDeltaY());
             }
         }
@@ -119,7 +125,7 @@ public class GameScreen implements Screen {
             player.setDeltaY(-player.getSpeed() * delta);
             player.setDeltaX(0);
 
-            if (!CollisionChecker.isColliding(player, mapObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects)) {
                 player.getActiveSprite().translateY(player.getDeltaY());
             }
         }
@@ -129,7 +135,7 @@ public class GameScreen implements Screen {
             player.setDeltaX(-player.getSpeed() * delta);
             player.setDeltaY(0);
 
-            if (!CollisionChecker.isColliding(player, mapObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects)) {
                 player.getActiveSprite().translateX(player.getDeltaX());
             }
 
@@ -139,7 +145,7 @@ public class GameScreen implements Screen {
             player.setDeltaX(player.getSpeed() * delta);
             player.setDeltaY(0);
 
-            if (!CollisionChecker.isColliding(player, mapObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects)) {
                 player.getActiveSprite().translateX(player.getDeltaX());
             }
         }
@@ -156,7 +162,7 @@ public class GameScreen implements Screen {
             evilnpc.setDeltaY(0);
             evilnpc.getActiveSprite().translateX(evilnpc.getDeltaX());
 
-            if (CollisionChecker.isColliding(evilnpc, mapObjects)){
+            if (CollisionChecker.isColliding(evilnpc, collisionObjects)){
                 npcMovingOnXAxis = false;
             }
         } else{
@@ -165,7 +171,7 @@ public class GameScreen implements Screen {
             evilnpc.setDeltaY(0);
             evilnpc.getActiveSprite().translateX(evilnpc.getDeltaX());
 
-            if (CollisionChecker.isColliding(evilnpc, mapObjects)){
+            if (CollisionChecker.isColliding(evilnpc, collisionObjects)){
                 npcMovingOnXAxis = true;
             }
         }
@@ -196,6 +202,7 @@ public class GameScreen implements Screen {
 
         player.getActiveSprite().draw(game.getBatch());
         evilnpc.getActiveSprite().draw(game.getBatch());
+        exam.getSprite().draw(game.getBatch());
 
         game.getBatch().end();
     }
