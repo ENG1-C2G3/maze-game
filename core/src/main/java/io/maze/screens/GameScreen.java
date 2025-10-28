@@ -153,10 +153,10 @@ public class GameScreen implements Screen {
             }
         }
 
-        // Temporary: Return to main menu on interaction
+        // Temporary: Respawn on interaction
         if (Gdx.input.isKeyPressed(Input.Keys.E)) {
             if (CollisionChecker.isColliding(player, objectObjects)) {
-                game.setScreen(new MainMenu(game));
+                player.respawn();
             }
         }
     }
