@@ -40,8 +40,7 @@ public class GameScreen implements Screen {
     public GameScreen(final Main game){
         this.game = game;
 
-        String mapFilePath = "map/testTileMap.tmx";
-        this.map = new TmxMapLoader().load(mapFilePath);
+        this.map = new TmxMapLoader().load("map/testTileMap.tmx");
         this.mapRenderer = new OrthogonalTiledMapRenderer(map, 1 / 16f);
         this.collisionObjects = map.getLayers().get("Collision").getObjects();
         this.objectObjects = map.getLayers().get("Objects").getObjects();
