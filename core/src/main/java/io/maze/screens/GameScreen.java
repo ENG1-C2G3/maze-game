@@ -27,7 +27,6 @@ public class GameScreen implements Screen {
     private final OrthographicCamera camera;
 
     private final Player player;
-    private final Exam exam;
 
     private final MapObjects collisionObjects;
     private final MapObjects objectObjects;
@@ -36,6 +35,8 @@ public class GameScreen implements Screen {
     private final Guard badGuard;
 
     private boolean isNpcMovingRight;
+
+    private final Exam exam;
 
     public GameScreen(final Main game){
         this.game = game;
@@ -52,8 +53,6 @@ public class GameScreen implements Screen {
         viewport = new FitViewport(16,9,camera);
 
         player = new Player();
-        exam = new Exam("test1");
-        exam.setPosition(objectObjects);
 
         player.setX(viewport.getWorldWidth() / 2f - 1 / 2f);
         player.setY(viewport.getWorldHeight() / 2f - 1 / 2f);
@@ -69,6 +68,9 @@ public class GameScreen implements Screen {
         badGuard.updateSpritePositions();
 
         isNpcMovingRight = true;
+
+        exam = new Exam("test1");
+        exam.setPosition(objectObjects);
     }
 
     @Override
