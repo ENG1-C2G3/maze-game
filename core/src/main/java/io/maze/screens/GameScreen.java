@@ -2,7 +2,7 @@ package io.maze.screens;
 
 import com.badlogic.gdx.maps.MapObjects;
 import io.maze.core.CollisionChecker;
-import io.maze.entities.EvilNPC;
+import io.maze.entities.Guard;
 import io.maze.entities.Player;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -31,8 +31,9 @@ public class GameScreen implements Screen {
 
     private final MapObjects collisionObjects;
     private final MapObjects objectObjects;
+    private final MapObjects checkpointObjects;
 
-    private final EvilNPC evilnpc;
+    private final Guard evilnpc;
 
     private boolean npcMovingOnXAxis;
 
@@ -44,6 +45,7 @@ public class GameScreen implements Screen {
         this.mapRenderer = new OrthogonalTiledMapRenderer(map, 1 / 16f);
         this.collisionObjects = map.getLayers().get("Collision").getObjects();
         this.objectObjects = map.getLayers().get("Objects").getObjects();
+        this.checkpointObjects = map.getLayers().get("Checkpoints").getObjects();
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 16, 9);
@@ -59,7 +61,7 @@ public class GameScreen implements Screen {
 
         player.updateSpritePositions();
 
-        evilnpc = new EvilNPC();
+        evilnpc = new Guard();
 
         evilnpc.setX(viewport.getWorldWidth() / 2f - 1 / 2f);
         evilnpc.setY(viewport.getWorldHeight() / 2f - 1 / 2f);
@@ -161,6 +163,10 @@ public class GameScreen implements Screen {
 
     private void logic() {
         float delta = Gdx.graphics.getDeltaTime();
+
+        if (CollisionChecker.isColliding(player, checkpointObjects)) {
+            player.setSpawnPoint(player.getX(), player.getY());
+        }
         // NPC movement
 
         // true if moving right, false if moving left
