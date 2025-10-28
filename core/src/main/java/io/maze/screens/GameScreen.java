@@ -35,7 +35,7 @@ public class GameScreen implements Screen {
 
     private final Guard badGuard;
 
-    private boolean npcMovingOnXAxis;
+    private boolean isNpcMovingRight;
 
     public GameScreen(final Main game){
         this.game = game;
@@ -57,6 +57,7 @@ public class GameScreen implements Screen {
 
         player.setX(viewport.getWorldWidth() / 2f - 1 / 2f);
         player.setY(viewport.getWorldHeight() / 2f - 1 / 2f);
+        player.setSpawnPoint(player.getX(), player.getY());
 
         player.updateSpritePositions();
 
@@ -67,7 +68,7 @@ public class GameScreen implements Screen {
 
         badGuard.updateSpritePositions();
 
-        npcMovingOnXAxis = true;
+        isNpcMovingRight = true;
     }
 
     @Override
@@ -172,14 +173,14 @@ public class GameScreen implements Screen {
         // NPC movement
 
         // true if moving right, false if moving left
-        if (npcMovingOnXAxis){
+        if (isNpcMovingRight){
             badGuard.setActiveSprite(badGuard.getRightSprite());
             badGuard.setDeltaX(badGuard.getSpeed() * delta);
             badGuard.setDeltaY(0);
             badGuard.getActiveSprite().translateX(badGuard.getDeltaX());
 
             if (CollisionChecker.isColliding(badGuard, collisionObjects)){
-                npcMovingOnXAxis = false;
+                isNpcMovingRight = false;
             }
         } else{
             badGuard.setActiveSprite(badGuard.getLeftSprite());
@@ -188,7 +189,7 @@ public class GameScreen implements Screen {
             badGuard.getActiveSprite().translateX(badGuard.getDeltaX());
 
             if (CollisionChecker.isColliding(badGuard, collisionObjects)){
-                npcMovingOnXAxis = true;
+                isNpcMovingRight = true;
             }
         }
     }
