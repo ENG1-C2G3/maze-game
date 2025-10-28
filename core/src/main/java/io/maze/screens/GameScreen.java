@@ -51,7 +51,7 @@ public class GameScreen implements Screen {
         viewport = new FitViewport(16,9,camera);
 
         player = new Player();
-        exam = new Exam("test1", "objects/exam.png");
+        exam = new Exam("test1");
         exam.setPosition(objectObjects);
 
         player.setX(viewport.getWorldWidth() / 2f - 1 / 2f);
