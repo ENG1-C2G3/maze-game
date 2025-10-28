@@ -140,6 +140,7 @@ public class GameScreen implements Screen {
             }
 
         }
+
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
             player.setActiveSprite(player.getRightSprite());
             player.setDeltaX(player.getSpeed() * delta);
@@ -147,6 +148,13 @@ public class GameScreen implements Screen {
 
             if (!CollisionChecker.isColliding(player, collisionObjects)) {
                 player.getActiveSprite().translateX(player.getDeltaX());
+            }
+        }
+
+        // Temporary: Return to main menu on interaction
+        if (Gdx.input.isKeyPressed(Input.Keys.E)) {
+            if (CollisionChecker.isColliding(player, objectObjects)) {
+                game.setScreen(new MainMenu(game));
             }
         }
     }
