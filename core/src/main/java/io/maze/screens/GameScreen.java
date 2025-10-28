@@ -33,7 +33,7 @@ public class GameScreen implements Screen {
     private final MapObjects objectObjects;
     private final MapObjects checkpointObjects;
 
-    private final Guard evilnpc;
+    private final Guard badGuard;
 
     private boolean npcMovingOnXAxis;
 
@@ -61,12 +61,12 @@ public class GameScreen implements Screen {
 
         player.updateSpritePositions();
 
-        evilnpc = new Guard();
+        badGuard = new Guard();
 
-        evilnpc.setX(viewport.getWorldWidth() / 2f - 1 / 2f);
-        evilnpc.setY(viewport.getWorldHeight() / 2f - 1 / 2f);
+        badGuard.setX(viewport.getWorldWidth() / 2f - 1 / 2f);
+        badGuard.setY(viewport.getWorldHeight() / 2f - 1 / 2f);
 
-        evilnpc.updateSpritePositions();
+        badGuard.updateSpritePositions();
 
         npcMovingOnXAxis = true;
     }
@@ -153,10 +153,9 @@ public class GameScreen implements Screen {
             }
         }
 
-        // Temporary: Respawn on interaction
         if (Gdx.input.isKeyPressed(Input.Keys.E)) {
             if (CollisionChecker.isColliding(player, objectObjects)) {
-                player.respawn();
+                // Add interaction logic here
             }
         }
     }
@@ -167,25 +166,29 @@ public class GameScreen implements Screen {
         if (CollisionChecker.isColliding(player, checkpointObjects)) {
             player.setSpawnPoint(player.getX(), player.getY());
         }
+
+        if (CollisionChecker.isColliding(player, badGuard)) {
+            player.respawn();
+        }
         // NPC movement
 
         // true if moving right, false if moving left
         if (npcMovingOnXAxis){
-            evilnpc.setActiveSprite(evilnpc.getRightSprite());
-            evilnpc.setDeltaX(evilnpc.getSpeed() * delta);
-            evilnpc.setDeltaY(0);
-            evilnpc.getActiveSprite().translateX(evilnpc.getDeltaX());
+            badGuard.setActiveSprite(badGuard.getRightSprite());
+            badGuard.setDeltaX(badGuard.getSpeed() * delta);
+            badGuard.setDeltaY(0);
+            badGuard.getActiveSprite().translateX(badGuard.getDeltaX());
 
-            if (CollisionChecker.isColliding(evilnpc, collisionObjects)){
+            if (CollisionChecker.isColliding(badGuard, collisionObjects)){
                 npcMovingOnXAxis = false;
             }
         } else{
-            evilnpc.setActiveSprite(evilnpc.getLeftSprite());
-            evilnpc.setDeltaX(-evilnpc.getSpeed() * delta);
-            evilnpc.setDeltaY(0);
-            evilnpc.getActiveSprite().translateX(evilnpc.getDeltaX());
+            badGuard.setActiveSprite(badGuard.getLeftSprite());
+            badGuard.setDeltaX(-badGuard.getSpeed() * delta);
+            badGuard.setDeltaY(0);
+            badGuard.getActiveSprite().translateX(badGuard.getDeltaX());
 
-            if (CollisionChecker.isColliding(evilnpc, collisionObjects)){
+            if (CollisionChecker.isColliding(badGuard, collisionObjects)){
                 npcMovingOnXAxis = true;
             }
         }
@@ -206,16 +209,16 @@ public class GameScreen implements Screen {
         player.setX(player.getActiveSprite().getX());
         player.setY(player.getActiveSprite().getY());
 
-        evilnpc.setX(evilnpc.getActiveSprite().getX());
-        evilnpc.setY(evilnpc.getActiveSprite().getY());
+        badGuard.setX(badGuard.getActiveSprite().getX());
+        badGuard.setY(badGuard.getActiveSprite().getY());
 
         game.getBatch().begin();
 
         player.updateSpritePositions();
-        evilnpc.updateSpritePositions();
+        badGuard.updateSpritePositions();
 
         player.getActiveSprite().draw(game.getBatch());
-        evilnpc.getActiveSprite().draw(game.getBatch());
+        badGuard.getActiveSprite().draw(game.getBatch());
         exam.getSprite().draw(game.getBatch());
 
         game.getBatch().end();

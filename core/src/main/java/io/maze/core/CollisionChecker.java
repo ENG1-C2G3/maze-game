@@ -5,6 +5,7 @@ import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.math.Intersector;
 import com.badlogic.gdx.math.Rectangle;
+import io.maze.entities.Player;
 
 public class CollisionChecker {
 
@@ -32,6 +33,24 @@ public class CollisionChecker {
             }
         }
         return false;
+    }
+
+    public static boolean isColliding(Player player, Entity entity) {
+        Rectangle playerHitbox = new Rectangle(
+            player.getActiveSprite().getX(),
+            player.getActiveSprite().getY(),
+            1f,
+            1f
+        );
+
+        Rectangle entityHitbox = new Rectangle(
+            entity.getActiveSprite().getX(),
+            entity.getActiveSprite().getY(),
+            1f,
+            1f
+        );
+
+        return Intersector.overlaps(playerHitbox, entityHitbox);
     }
 
 }
