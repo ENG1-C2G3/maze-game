@@ -17,6 +17,9 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.maze.core.Main;
 import io.maze.objects.Exam;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GameScreen implements Screen {
     final Main game;
 
@@ -37,6 +40,7 @@ public class GameScreen implements Screen {
     private boolean isNpcMovingRight;
 
     private final Exam exam;
+    private List<String> completedExamNames;
 
     public GameScreen(final Main game){
         this.game = game;
@@ -71,6 +75,7 @@ public class GameScreen implements Screen {
 
         exam = new Exam("test1");
         exam.setPosition(objectObjects);
+        completedExamNames = new ArrayList<>();
     }
 
     @Override
@@ -119,7 +124,7 @@ public class GameScreen implements Screen {
             player.setDeltaY(player.getSpeed() * delta);
             player.setDeltaX(0);
 
-            if (!CollisionChecker.isColliding(player, collisionObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects, completedExamNames)) {
                 player.getActiveSprite().translateY(player.getDeltaY());
             }
         }
@@ -129,7 +134,7 @@ public class GameScreen implements Screen {
             player.setDeltaY(-player.getSpeed() * delta);
             player.setDeltaX(0);
 
-            if (!CollisionChecker.isColliding(player, collisionObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects, completedExamNames)) {
                 player.getActiveSprite().translateY(player.getDeltaY());
             }
         }
@@ -139,7 +144,7 @@ public class GameScreen implements Screen {
             player.setDeltaX(-player.getSpeed() * delta);
             player.setDeltaY(0);
 
-            if (!CollisionChecker.isColliding(player, collisionObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects, completedExamNames)) {
                 player.getActiveSprite().translateX(player.getDeltaX());
             }
 
@@ -150,14 +155,15 @@ public class GameScreen implements Screen {
             player.setDeltaX(player.getSpeed() * delta);
             player.setDeltaY(0);
 
-            if (!CollisionChecker.isColliding(player, collisionObjects)) {
+            if (!CollisionChecker.isColliding(player, collisionObjects, completedExamNames)) {
                 player.getActiveSprite().translateX(player.getDeltaX());
             }
         }
 
         if (Gdx.input.isKeyPressed(Input.Keys.E)) {
-            if (CollisionChecker.isColliding(player, objectObjects)) {
-                // Add interaction logic here
+            if (CollisionChecker.isColliding(player, objectObjects) && !exam.isCompleted()) {
+                completedExamNames.add(exam.getName());
+                exam.setCompleted();
             }
         }
     }

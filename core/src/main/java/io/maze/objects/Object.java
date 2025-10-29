@@ -27,4 +27,8 @@ public abstract class Object {
     public Sprite getSprite() {
         return sprite;
     }
+
+    public String getName() {
+        return name;
+    }
 }

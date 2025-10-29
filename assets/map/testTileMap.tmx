@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="16" tileheight="16" infinite="0" nextlayerid="7" nextobjectid="22">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="23">
  <tileset firstgid="1" source="ground.tsx"/>
  <imagelayer id="3" name="Image Layer 1">
   <image source="tmp_bg_small.png" width="640" height="480"/>
@@ -42,7 +42,7 @@
   <object id="21" x="192.217" y="417.115" width="36.5513" height="14.4055"/>
  </objectgroup>
  <objectgroup id="4" name="Collision">
-  <object id="11" x="99.4095" y="369.698" width="136.767" height="24.5753"/>
+  <object id="11" name="test1" x="99.4095" y="369.698" width="136.767" height="24.5753"/>
   <object id="13" x="272.206" y="145.313" width="15.0089" height="45.7088"/>
   <object id="14" x="272.889" y="144.631" width="126.893" height="15.0089"/>
   <object id="15" x="384.773" y="160.322" width="15.0089" height="31.3822"/>
